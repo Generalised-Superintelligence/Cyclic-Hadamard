@@ -1,0 +1,42 @@
+Checker for GSI-R-0019 (cyclic Hadamard difference sets).  Python 3.15.0
+[1] the seven values
+  v = 3439 = {19: 1, 181: 1}, n = 860 = {2: 2, 5: 1, 43: 1}: candidate, no Mann certificate at any divisor
+  v = 4355 = {5: 1, 13: 1, 67: 1}, n = 1089 = {3: 2, 11: 2}: candidate, no Mann certificate at any divisor
+  v = 8591 = {11: 2, 71: 1}, n = 2148 = {2: 2, 3: 1, 179: 1}: candidate, no Mann certificate at any divisor
+  v = 8835 = {3: 1, 5: 1, 19: 1, 31: 1}, n = 2209 = {47: 2}: candidate, no Mann certificate at any divisor
+  v = 9135 = {3: 2, 5: 1, 7: 1, 29: 1}, n = 2284 = {2: 2, 571: 1}: candidate, no Mann certificate at any divisor
+  v = 9215 = {5: 1, 19: 1, 97: 1}, n = 2304 = {2: 8, 3: 2}: candidate, no Mann certificate at any divisor
+  v = 9423 = {3: 3, 349: 1}, n = 2356 = {2: 2, 19: 1, 31: 1}: candidate, no Mann certificate at any divisor
+[2] v = 9215, k = 4607, lambda = 2303, n = 2304
+  gcd(n, v) = 1, n = 2^8 3^2 > lambda; ord(2) = 144, ord(3) = 144, 3 = 2^67 mod v:
+  2 is a power of every prime divisor of n, hence a multiplier; gcd(2 - 1, v) = 1, so one translate of D is fixed by 2
+  orbits of x -> 2x on Z_9215: 75, sizes {144: 60, 48: 10, 36: 2, 18: 1, 4: 1, 1: 1}
+  images fixed by 2: Z_5: 1 [(883, 931)]; Z_97: 1 (b(0), b(squares), b(non-squares)) = [(95, 47, 47)]; Z_485: 32
+  over every y in Z_485 with y != 0 mod 97 the fibre (19 points) is cut into one fixed point and six orbits of
+  size 3 of the stabiliser <2^48> (11 = 2^48 has order 3 mod 19), so b(y) = 0 or 1 (mod 3) there
+  values of the 32 images off the subgroup of order 5: [(6, 7, 8, 10, 11, 12), (6, 7, 9, 10, 11, 12), (7, 9, 11, 13), (7, 11)]
+  images that meet the fibre condition: 0 of 32  => no cyclic (9215, 4607, 2303) difference set
+[3] v = 3439 = 19 * 181, n = 860 = 4 * 5 * 43: finite steps
+  orders mod 181: {2: 180, 5: 15, 43: 9}; H = <5, 43> has order 45 (odd), so -1 is not in H and M = fixed field of H is a
+  cyclic quartic CM field; 2 is inert in Q(zeta_181); over M, 5 has 3 primes of K above each prime (f = 15)
+  and 43 has 5 (f = 9); complex conjugation on M is s^2 for a generator s of Gal(M/Q)
+  ideal patterns for N_K/M(x): 4 * 4 * 6 * 6 = 576, principal: 0  => no cyclic (3439, 1719, 859) difference set
+[4] 10000 < v < 100000
+  candidates: 1979 with v < 20000, 16317 with 20000 < v < 100000
+  v < 20000:  character  60
+  v < 20000: congruence  19
+  v < 20000:    descent  1
+  v < 20000:       mann  1704
+  v < 20000: multiplier  195
+  v > 20000:  character  75
+  v > 20000: congruence  10
+  v > 20000:    descent  1
+  v > 20000:       mann  14481
+  v > 20000: multiplier  1729
+  v > 20000:  undecided  21
+  every Mann certificate re-checked; undecided: 21: 23103 27151 28911 37763 40399 45451 47971 48399 55899 57491 57531 59411 60591 61699 70231 78399 80383 81103 81499 88939 92443
+[5] SHA-256
+  check.py: ok
+  check3439.gp: ok
+  data/ledger.csv: ok
+total 10.2 s, ALL CHECKS PASSED

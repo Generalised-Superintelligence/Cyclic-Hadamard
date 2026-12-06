@@ -1,0 +1,6 @@
+PARI/GP 2.19.1
+M = Q[x]/(x^4 + x^3 + 23*x^2 + 215*x + 975); class group [25], certified
+prime 5: 4 primes of M, each below 3 primes of Q(zeta_181) of relative degree 15
+prime 43: 4 primes of M, each below 5 primes of Q(zeta_181) of relative degree 9
+ideal patterns: 576; principal: 0
+no cyclic (3439, 1719, 859) difference set

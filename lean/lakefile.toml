@@ -1,0 +1,5 @@
+name = "CyclicHadamard"
+defaultTargets = ["CyclicHadamard"]
+
+[[lean_lib]]
+name = "CyclicHadamard"
