@@ -92,7 +92,7 @@ theorem reduction {x y u t a1 a2 a3 a4 c1 c2 c3 c4 : Nat}
   generalize c4 * c4 = C4 at *
   omega
 
-/-- If 2 is a multiplier of a cyclic `(9215, 4607, 2303)` difference set, we reach a
+/-- A cyclic `(9215, 4607, 2303)` difference set of which 2 is a multiplier gives a
 contradiction. No other assumption is used. -/
 theorem no_difference_set_of_two_multiplier {D : Nat → Bool}
     (hD : IsCyclicDifferenceSet 9215 4607 2303 D) (h2 : IsMultiplier 9215 2 D) : False := by

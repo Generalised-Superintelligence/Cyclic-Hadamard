@@ -9,7 +9,8 @@ and w divides v, its image b on Z_w (b(y) = number of elements of D congruent to
 [2] v = 9215, completely: multiplier 2, the images fixed by 2 at Z_5, Z_97 and Z_485 enumerated from scratch,
     and the fibre condition at Z_485, which no image meets.
 [3] v = 3439: the finite steps of the class-group argument (the class group itself: check3439.gp, PARI/GP).
-[4] 10000 < v < 100000: the candidates, the ledger, and every Mann certificate in it.
+[4] 10000 < v < 100000: the candidates, the ledger, and every Mann certificate in it. A ledger row has a
+    Mann certificate (p w j) or is marked open: nothing is claimed for it.
 [5] SHA-256 digests of the data files.
 Exit status 0 only if every check passes.
 """
@@ -282,14 +283,17 @@ for r in rows:
     vv = int(r["v"])
     check(int(r["n"]) == (vv + 1) // 4, f"n for {vv}")
     if r["argument"] == "mann":
+        check(r["difference_set"] == "none", f"row {vv}")
         pp, ww, jj = map(int, r["data"].split())
         check(mann_ok(vv, pp, ww, jj), f"Mann certificate for {vv}")
-    tally[("v < 20000" if vv < 20000 else "v > 20000", r["argument"] or "undecided")] += 1
+    else:
+        check(r["difference_set"] == "open" and r["argument"] == r["data"] == "", f"row {vv}")
+    tally[("v < 20000" if vv < 20000 else "v > 20000", r["argument"] or "open")] += 1
 for key in sorted(tally):
-    print(f"  {key[0]}: {key[1]:>10}  {tally[key]}")
-und = [int(r["v"]) for r in rows if not r["argument"]]
-print(f"  every Mann certificate re-checked; undecided: {len(und)}: {' '.join(map(str, und))}")
-check(len(und) == 21 and min(und) > 20000, "undecided values")
+    print(f"  {key[0]}: {key[1]:>4}  {tally[key]}")
+check(dict(tally) == {("v < 20000", "mann"): 1704, ("v < 20000", "open"): 275,
+                      ("v > 20000", "mann"): 14481, ("v > 20000", "open"): 1836}, "ledger tallies")
+print(f"  every Mann certificate re-checked; open: {sum(1 for r in rows if not r['argument'])}")
 
 print("[5] SHA-256")
 for l in open(os.path.join(HERE, "SHA256SUMS")):

@@ -60,5 +60,5 @@ never lists the 32. `Control.lean` checks one of them: it satisfies every equati
 ## What the kernel computes
 
 Two steps are evaluated rather than proved by hand: `orbit_cert` (485 cases) and `search_eq_true`.
-Everything else is ordinary proof. `lake build` takes about 20 seconds on a laptop, most of it in
+Everything else is ordinary proof. The files for 9215 build in about half a minute, most of it in
 `search_eq_true`.

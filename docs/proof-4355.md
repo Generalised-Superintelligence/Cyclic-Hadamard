@@ -25,7 +25,7 @@ element u of a ring R: the functions on ℤ/67 constant on the cosets of H and z
 convolution. R is a field with 11⁶ elements, since 11 has order 6 in (ℤ/67)ˣ/H [`domain`]. The sum
 X₆ + 11 ΣXᵢ = 2177 gives X₆ ≡ 10 (mod 11), and the autocorrelation of c is 65 · 1088 = 70720 ≡ 1
 (mod 11) at every nonzero shift. Together they say that u times its reflection y ↦ u(−y) is 0 in R
-[`corr67_k`]. So u = 0: every Xᵢ ≡ X₆ (mod 11). Then 2177 = 67X₆ + 121t for some integer t, so
+[`corr67_0` … `corr67_5`]. So u = 0: every Xᵢ ≡ X₆ (mod 11). Then 2177 = 67X₆ + 121t for some integer t, so
 X₆ ≡ 65 (mod 121), and X₆ ≤ 65 forces X₆ = 65. Every point of 67ℤ/4355 lies in E.
 [`orbit67`, `sum67`, `no_fixed`]
 

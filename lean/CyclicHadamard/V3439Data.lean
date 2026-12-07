@@ -6,8 +6,8 @@ import CyclicHadamard.V3439Mod
 * `clsH` sorts `ℤ/181` into `0` and the four cosets `2ᵏ H` of `H = ⟨34⟩ = ⟨16⟩`, the subgroup of
   order 45 of `(ℤ/181)ˣ`; `O k` is the indicator of `2ᵏ H`, the element whose image under a
   character of order 181 is the period `η_k`.
-* `tabij_val`: `O i * O j = Σ_k m_ijk O k + d_ij T`, the multiplication table of `OM` with the
-  term `d_ij (1 + O 0 + O 1 + O 2 + O 3)` folded into `T`.
+* `tab00_val` … `tab33_val`: `O i * O j = Σ_k m_ijk O k + d_ij T`, the multiplication table of
+  `OM` with the term `d_ij (1 + O 0 + O 1 + O 2 + O 3)` folded into `T`.
 * `e2 = 1 + T ∈ F₂[ℤ/181]`; 2 is a primitive root modulo 181, so `e2 F₂[ℤ/181]` is the field with
   `2¹⁸⁰` elements (`dom2`).
 -/

@@ -23,20 +23,13 @@ Checker for GSI-R-0019 (cyclic Hadamard difference sets).  Python 3.15.0
   ideal patterns for N_K/M(x): 4 * 4 * 6 * 6 = 576, principal: 0  => no cyclic (3439, 1719, 859) difference set
 [4] 10000 < v < 100000
   candidates: 1979 with v < 20000, 16317 with 20000 < v < 100000
-  v < 20000:  character  60
-  v < 20000: congruence  19
-  v < 20000:    descent  1
-  v < 20000:       mann  1704
-  v < 20000: multiplier  195
-  v > 20000:  character  75
-  v > 20000: congruence  10
-  v > 20000:    descent  1
-  v > 20000:       mann  14481
-  v > 20000: multiplier  1729
-  v > 20000:  undecided  21
-  every Mann certificate re-checked; undecided: 21: 23103 27151 28911 37763 40399 45451 47971 48399 55899 57491 57531 59411 60591 61699 70231 78399 80383 81103 81499 88939 92443
+  v < 20000: mann  1704
+  v < 20000: open  275
+  v > 20000: mann  14481
+  v > 20000: open  1836
+  every Mann certificate re-checked; open: 2111
 [5] SHA-256
   check.py: ok
   check3439.gp: ok
   data/ledger.csv: ok
-total 10.2 s, ALL CHECKS PASSED
+total 7.6 s, ALL CHECKS PASSED

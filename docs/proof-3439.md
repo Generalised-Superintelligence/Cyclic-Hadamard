@@ -14,7 +14,7 @@ Let H = ⟨34⟩, the subgroup of order 45 of (ℤ/181)ˣ, and let O_k (k < 4) b
 coset 2ᵏH. Under a character of order 181, O_k maps to the Gaussian period η_k, and
 η₀, …, η₃ is a ℤ-basis of the ring of integers O_M of the cyclic quartic field M ⊂ ℚ(ζ₁₈₁).
 `OM` is ℤ⁴ with the multiplication of the periods; the multiplication table is checked against
-ℤ[ℤ/181], where O_i O_j = Σ_k m_ijk O_k + d_ij T [`tabij_val`], so emb(x) = Σ x_k O_k satisfies
+ℤ[ℤ/181], where O_i O_j = Σ_k m_ijk O_k + d_ij T [`tab00_val` … `tab33_val`], so emb(x) = Σ x_k O_k satisfies
 emb(x) emb(y) = emb(xy) + (multiple of T) [`emb_mul`]. Complex conjugation sends η_k to η_(k+2)
 [`O_rev`, `emb_rev`].
 
@@ -93,7 +93,7 @@ principal while the 43-part is not, which leaves γ. Step 6 replaces the non-pri
 
 ## What the kernel computes
 
-`V3439Data.lean`: the coset tables `certH` and `O_eq`, the multiplication table `tabij_val`, the
+`V3439Data.lean`: the coset tables `certH` and `O_eq`, the multiplication table `tab00_val` … `tab33_val`, the
 mod-2 idempotent and its orbit certificate (`e2_idem`, `cert2`, `e2_orb_val`). `V3439F5.lean` and
 `V3439F43.lean`: the lifts `E5`, `E43` (`E5_idem`, `E5_O0`, …, `E5_unit`), the idempotents mod 5
 and 43 and their orbit certificates (`cert5`, `e5_orb_val`, …), the Frobenius checks in `dom5`

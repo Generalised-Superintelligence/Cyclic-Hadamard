@@ -72,14 +72,13 @@ The congruences force X = 11c + 5 with c ≡ 6 (mod 11), and the last inequality
 α_r = χ(A_r) lie in 2R′, where R′ = (χ(ρ̄)) is a prime of ℚ(ζ₁₁) of norm 179⁵. Steps 1 and 2 are
 that statement written in the group ring, and step 3 is its consequence for the norms: q(A_r) is
 the trace of α_r ᾱ_r, and a nonzero element of 2R′ has trace at least 10 · 4 · 179. Steps 5 and 6
-are the support argument of the earlier written proof.
+are the support argument of the paper.
 
 ## Relation to the paper
 
 The paper excludes 8591 by showing that no image exists in ℤ/121, even without bounds on the
-entries. The written proof added on 7 December 2026 used the inequality of the means over the ten
-embeddings of ℚ(ζ₁₁); the Lean proof replaces it with the identity q(x) = 716 q(γ), which needs only
-the element π. Neither uses a multiplier theorem or a class group.
+entries, with the same steps: the identity q(x) = 716 q(γ), which needs only the element π, and the
+support argument. Neither the paper nor the Lean proof uses a multiplier theorem or a class group.
 
 ## What the kernel computes
 

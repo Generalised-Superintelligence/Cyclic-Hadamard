@@ -86,21 +86,25 @@ finite computations (orbit certificates, small searches, tables) are run by the 
 | `V9423.lean` | v = 9423 |
 
 To build, install [elan](https://github.com/leanprover/elan), then run `lake build` in `lean/`.
-`lean-toolchain` pins the Lean version. The largest files need about 3 GB of memory each; the full build, which compiles files in
-parallel, peaked at about 10 GB.
+`lean-toolchain` pins the Lean version. The largest files need up to 4 GB of memory each; the full
+build, which compiles files in parallel, peaked at about 10 GB, so 16 GB of memory is the practical
+minimum. `tools/polys.py` regenerates `Polys.lean` byte for byte.
 
 ## The checkers
 
-`check.py` needs only the Python 3 standard library and exits with status 0 if every check passes;
+Run each command in `checks/`. `check.py` needs only the Python 3 standard library and exits with
+status 0 if every check passes;
 it also verifies the digests in `SHA256SUMS`. `check3439.gp` needs PARI/GP. Their outputs
 are in `check.out` and `check3439.out`. `data/ledger.csv` has one row per candidate with
-10,000 < v < 100,000.
+10,000 < v < 100,000: a Mann certificate (p w j), or the mark `open`. Times are wall-clock on one
+macOS machine, with Python 3.15.0 and PARI/GP 2.19.1.
 
 ## Not covered
 
 - Five of the seven Lean proofs assume the Second Multiplier Theorem; it is stated in Lean, not
   proved.
-- Beyond 10,000, only the Mann certificates are rechecked.
+- Beyond 10,000 only Mann's test is applied. It excludes 16,185 of the 18,296 candidates below
+  100,000; nothing is claimed for the other 2,111, which `data/ledger.csv` marks `open`.
 - The discovery engine that found these results is not published.
 
 ## Citation
