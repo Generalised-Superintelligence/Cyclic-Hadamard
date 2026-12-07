@@ -1,72 +1,90 @@
-# A short proof for v = 8591
+# The proof for v = 8591
 
-(v, k, λ, n) = (8591, 4295, 2147, 2148), with v = 11² · 71 and n = 2² · 3 · 179. This proof is
-written out but **not yet formalised in Lean**. It uses neither a multiplier theorem nor a class
-group, and no bound on the entries of the image. It follows the pattern of the argument for 15851
-in GSI-R-0019: a partial descent through primes that stay inert from ℚ(ζ₁₁) to ℚ(ζ₁₂₁).
+(v, k, λ, n) = (8591, 4295, 2147, 2148), with v = 11² · 71 and n = 2² · 3 · 179. Lean names are in
+brackets. The proof is in `lean/CyclicHadamard/V8591.lean`; the idempotents and the element π are
+in `V8591Data.lean`, and the criterion that makes a component of a group ring a field is in
+`GroupRing.lean`. Unlike the other values, this proof uses no multiplier theorem and has no
+hypothesis.
 
-**Setup.** Let b be the image of D in ℤ/121, so that |χ(b)|² = n for every nontrivial character χ
-of ℤ/121. Let P = 11ℤ/121. For r ∈ {0, …, 10}, let a_r = Σ_j b(r + 11j) yʲ be the restriction of b
-to the coset r + P. Let ζ be a primitive 121st root of unity, ω = ζ¹¹, K = ℚ(ω) and L = ℚ(ζ). For
-χ with χ(1) = ζ,
+**Setup.** Let b be the image of D in ℤ/121 (fibre size 71) and c its image in ℤ/11 (fibre size
+781). For r < 11 let A_r ∈ ℤ[ℤ/11], A_r(j) = b(r + 11j), be the restriction of b to the coset
+r + 11ℤ/121 [`A`]. The autocorrelation of b is 154585 at 0 and 152437 at every other shift, that
+is, b b̄ = 2148 + 152437 T, where b̄(y) = b(−y) and T is the sum of all group elements [`corr_bZ`].
+For x ∈ ℤ[ℤ/11] put
 
-  χ(b) = Σ_r ζʳ α_r,   α_r = a_r(ω) ∈ ℤ[ω],   and ℤ[ζ] = ⊕_{r<11} ζʳ ℤ[ω].
+  q(x) = 11 Σ xⱼ² − (Σ xⱼ)² = Σ_{χ ≠ 1} |χ(x)|².
 
-α_r = 0 exactly when a_r is constant on its coset.
+q(x) = 0 if x is constant, and q(x) ≥ 10 otherwise, since 2q(x) = Σᵢⱼ (xᵢ − xⱼ)² ≥ 2s(11 − s),
+where s is the number of entries different from x₀ [`q_const`, `q_lb`].
 
-**1. Two inert primes.** 2 has order 10 modulo 11 and 110 modulo 121, so 2 is inert in L. As 4 ∥ n,
-χ(b) ∈ 2ℤ[ζ], and so every α_r ∈ 2ℤ[ω]. Next, 179 ≡ 3 (mod 11) has order 5 modulo 11 and 55
-modulo 121. So 179 = R R̄ in K, with two primes of degree 5 that complex conjugation exchanges (−1
-is not a square modulo 11), and each of them stays prime in L. As 179 ∥ n, χ(b) lies in exactly one
-of Rℤ[ζ] and R̄ℤ[ζ]; call it R′ℤ[ζ]. Since R′ℤ[ζ] = ⊕ ζʳ R′, every α_r ∈ R′. Hence every α_r lies
-in 2R′, an ideal of norm 2¹⁰ · 179⁵.
+**1. Modulo 2.** 2 has order 110 modulo 121, so e′F₂[ℤ/121] is a field, where e′ = 1 + ι(T) is
+the idempotent of the characters of order 121 and ι(x) = x¹¹ [`dom2`]. Modulo 2, b b̄ = T, which
+e′ annihilates. So (b e′)(b̄ e′) = 0, and b e′ = 0 because e′ is fixed by x ↦ x⁻¹. Hence
+b = b · ι(T), that is, b(y) ≡ b(y + 11) (mod 2): every A_r is constant modulo 2. [`two_part`]
 
-**2. At most three cosets are not constant.** The 11 characters with χ(1)¹¹ = ω give, by
-orthogonality, Σ_r α_r ᾱ_r = n = 2148 in K. Taking the trace to ℚ,
-Σ_r Tr(α_r ᾱ_r) = 10 · 2148 = 21480. For a nonzero α ∈ 2R′, (α) ⊆ 2R′ gives |N(α)| ≥ 2¹⁰ · 179⁵,
-and by the inequality of the means
+**2. Modulo 179.** 179 has order 5 modulo 11 and 55 modulo 121. Let ε₁, ε₂ ∈ F₁₇₉[ℤ/11] be the
+idempotents of the two factors of degree 5 of x¹¹ − 1; x ↦ x⁻¹ exchanges them. Then ι(ε₁)F₁₇₉[ℤ/121]
+is a field with 179⁵⁵ elements [`dom179`]. Modulo 179, b b̄ = 108 T, so b ι(ε₁) = 0 or
+b ι(ε₂) = 0, and then A_r ε = 0 for every r, with ε = ε₁ or ε₂ [`coset`]. The element
 
-  Tr(α ᾱ) = Σ_σ |σ(α)|² ≥ 10 · |N(α)|^{1/5} ≥ 10 · 4 · 179 = 7160.
+  π = 13 + 5 Σ_{q ∈ Q} x^q,   Q = {1, 3, 4, 5, 9} the nonzero squares modulo 11,
 
-As 3 · 7160 = 21480, at most three α_r are nonzero.
+satisfies π π̄ = 179 + 115 T, so |χ(π)|² = 179 for every nontrivial χ, and modulo 179 it vanishes
+at the characters of ε₁ [`pi_norm`, `pi_e0`]. With ρ = π if ε = ε₂ and ρ = π̄ if ε = ε₁, every A_r ρ
+is constant modulo 179. [`p179_part`]
 
-**3. Exactly one is.** Since |χ(b)|² = n for all 11 characters above ω, the sequence
-f(r) = ζʳ α_r on ℤ/11 has zero periodic autocorrelation at every nonzero shift. If its support has
-two or three elements, some nonzero difference occurs exactly once among the ordered pairs of the
-support. (With three elements the differences are ±x, ±y, ±z with x + y + z = 0; if each value
-occurred twice, all six would lie in {d, −d}, forcing 3d = 0 in ℤ/11.) The autocorrelation at that
-difference is then a single product of two nonzero numbers, a contradiction. The support is not
-empty, because Σ_r |α_r|² = 2148. So exactly one coset, r₀ + P, carries a non-constant a_r.
+**3. A bound for a non-constant coset.** Let x ∈ ℤ[ℤ/11] be constant modulo 2, with x ρ constant
+modulo 179. Write x ρ = cT + 179β. Multiplying by ρ̄ shows that x and βρ̄ differ by a multiple of
+T, so q(x) = q(βρ̄) = 179 q(β) [`q_mul_rev`]. β is again constant modulo 2, so β = 2γ + c′T and
+q(x) = 716 q(γ). If x is not constant, neither is γ, and q(x) ≥ 7160. [`coset_bound`]
 
-**4. The image in ℤ/11.** For r ≠ r₀, a_r is constant, so the image b′ of D in ℤ/11 (fibre size
-781) satisfies b′(r) = Σ_j a_r(j) ≡ 0 (mod 11) at ten of its eleven points.
+**4. At most three cosets are not constant.**
 
-**5. Arithmetic.** Σ b′ = k = 4295 ≡ 5 (mod 11) and Σ b′² = k + 780λ = 1678955. Write
-b′(r) = 11c_r for r ≠ r₀ and b′(r₀) = 11c + 5. Then Σ_{r≠r₀} c_r = 390 − c, and with
-Q = Σ_{r≠r₀} c_r²,
+  Σ_r q(A_r) = 11 Σ b² − Σ c² = 11 · 154585 − 1678955 = 21480 = 3 · 7160,
 
-  11(Q + c²) + 10c = 152630.
+so one, two or three of the A_r are not constant; not none, since the sum is positive.
+[`q_sum`, `main`]
 
-Modulo 11 this gives c ≡ 6. By Cauchy–Schwarz, 10Q ≥ (390 − c)², which gives
-121c² − 8480c + 146800 ≤ 0, that is 31.2 ≤ c ≤ 38.9. No integer c ≡ 6 (mod 11) lies in that
-range (c = 39 misses by 121). This contradiction proves that no cyclic (8591, 4295, 2147)
-difference set exists. ∎
+**5. Not two or three.** If the set S of non-constant cosets has two or three elements, some
+nonzero difference t occurs exactly once among the pairs (r, r + t) in S; this is checked over all
+subsets of ℤ/11 [`unique_pair`]. Split the autocorrelation of b at the shifts t + 11u, u < 11, as a
+sum over r of cross-correlations of A_r and A_{r+t}. Every term but one involves a constant coset
+and does not depend on u, and the total is 152437 for every u. So the remaining pair has a constant
+cross-correlation [`corr_split`, `not_two_three`], which forces one of the two cosets to be constant:
 
-## Checks
+*Lemma D.* If x̄ y = cT in ℤ[ℤ/11], then x or y is constant. With w = 11 − T, the product
+(x̄w)(yw) is 0 and both factors have augmentation 0. In ℤ[ℤ/11] such a product vanishes only if a
+factor does, by descent on Σ x² + Σ y²: modulo 2 one factor vanishes, because (1 + T)F₂[ℤ/11] is
+the field with 2¹⁰ elements, and that factor is then twice an element of augmentation 0. Finally
+xw = 0 means that x is constant. [`aug_domain`, `const_corr`]
 
-- Every number above is recomputed by a short script; for each c ≡ 6 (mod 11) the required Q is
-  below the least possible value (c = 28: 13066 against 13106; c = 39: 12319 against 12321).
-- A separate, independent check re-derived every step and found no gap. On the Singer sets (63, 31, 15)
-  and (4095, 2047, 1023) the same template at p = 3 finds exactly one non-constant coset, as it
-  should.
-- The result agrees with the earlier computations: the images in ℤ/11 exist (4 up to translation),
-  none has ten entries divisible by 11, and there is no image in ℤ/121 even without bounds on the
-  entries.
+**6. Not one.** If only A_{r₀} is not constant, then c(r) = 11b(r) for r ≠ r₀. With X = c(r₀) and
+h(r) = b(r) for r ≠ r₀, h(r₀) = 0,
 
-## What a Lean proof needs
+  11 Σ h + X = 4295,   121 Σ h² + X² = 1678955,   (Σ h)² ≤ 10 Σ h².
 
-Steps 3 to 5 are elementary. Step 1 needs Rℤ[ζ] to be prime, that is, the ring
-F_179[x]/(f(x)) to be a field, where f is a factor of degree 55 of Φ₁₂₁ modulo 179. Step 2 needs
-the inequality of the means over the ten embeddings of K, or an explicit generator π of R with
-ππ̄ = 179, which would make the bound a sum-of-squares identity. Neither fits in core Lean without a
-library for finite fields, so this value is not yet formalised.
+The congruences force X = 11c + 5 with c ≡ 6 (mod 11), and the last inequality then needs
+31.2 ≤ c ≤ 38.9; no integer c ≡ 6 (mod 11) lies there. [`not_one`, `final_arith`]
+
+## Why it works
+
+2 and 179 stay inert from ℚ(ζ₁₁) to ℚ(ζ₁₂₁). So for a character of order 11, the values
+α_r = χ(A_r) lie in 2R′, where R′ = (χ(ρ̄)) is a prime of ℚ(ζ₁₁) of norm 179⁵. Steps 1 and 2 are
+that statement written in the group ring, and step 3 is its consequence for the norms: q(A_r) is
+the trace of α_r ᾱ_r, and a nonzero element of 2R′ has trace at least 10 · 4 · 179. Steps 5 and 6
+are the support argument of the earlier written proof.
+
+## Relation to the paper
+
+The paper excludes 8591 by showing that no image exists in ℤ/121, even without bounds on the
+entries. The written proof added on 7 December 2026 used the inequality of the means over the ten
+embeddings of ℚ(ζ₁₁); the Lean proof replaces it with the identity q(x) = 716 q(γ), which needs only
+the element π. Neither uses a multiplier theorem or a class group.
+
+## What the kernel computes
+
+The idempotents and their orbit certificates (`e1_idem`, `e1_orb`, `cert179`, `ep_idem`,
+`ep_orb`, `cert2`, `eb_orb`, `certb`), `pi_norm`, `pi_e0`, `pi_e0'`, `udb_all` (2¹¹ subsets) and
+`final_arith` (782 values) are evaluated with `decide +kernel`. The field criterion
+`fix_of_orbits` is ordinary proof. `V8591Data.lean` takes about 35 seconds, mostly for the products
+in F₁₇₉[ℤ/121]; `V8591.lean` takes about 4 seconds.
