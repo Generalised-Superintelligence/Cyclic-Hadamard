@@ -11,15 +11,19 @@ also settled, independently and on the same day, by Zhang and Huang
 
 | Path | What it checks | Command | Time |
 |---|---|---|---|
-| `lean/` | v = 4355, 8591, 8835, 9135, 9215 and 9423, in Lean 4 | `lake build` | 2.5 min |
+| `lean/` | all seven values, in Lean 4 | `lake build` | 3.5 min |
 | `checks/check.py` | Mann's test for all seven; v = 9215; the finite steps for 3439; every candidate and Mann certificate up to 100,000 | `python3 check.py` | 10 s |
 | `checks/check3439.gp` | the class group and the 576 ideals for 3439 | `gp -q check3439.gp` | 1 s |
 
 ## The Lean proofs
 
-For each of the six values the main theorem has the same form. For 8591 it has no hypothesis:
+For each of the seven values the main theorem has the same form. For 3439 and 8591 it has no
+hypothesis:
 
 ```lean
+theorem V3439.no_cyclic_difference_set :
+    ¬ ∃ D : Nat → Bool, IsCyclicDifferenceSet 3439 1719 859 D
+
 theorem V8591.no_cyclic_difference_set :
     ¬ ∃ D : Nat → Bool, IsCyclicDifferenceSet 8591 4295 2147 D
 ```
@@ -33,6 +37,7 @@ theorem V4355.no_cyclic_difference_set (hMT : SecondMultiplierTheorem) :
 
 | v | Theorem | Proof |
 |---|---|---|
+| 3439 | `V3439.no_cyclic_difference_set` | [`docs/proof-3439.md`](docs/proof-3439.md) |
 | 4355 | `V4355.no_cyclic_difference_set` | [`docs/proof-4355.md`](docs/proof-4355.md) |
 | 8591 | `V8591.no_cyclic_difference_set` | [`docs/proof-8591.md`](docs/proof-8591.md) |
 | 8835 | `V8835.no_cyclic_difference_set` | [`docs/proof-8835.md`](docs/proof-8835.md) |
@@ -42,8 +47,9 @@ theorem V4355.no_cyclic_difference_set (hMT : SecondMultiplierTheorem) :
 
 `SecondMultiplierTheorem` is the Second Multiplier Theorem of Hall (1956) and Menon (1960), stated
 in [`Basic.lean`](lean/CyclicHadamard/Basic.lean). It is the only published result the proofs take
-as given, and the proof for 8591 does not use it. For 9215 the file also proves, without it, that no (9215, 4607, 2303) difference set has
-2 as a multiplier (`no_difference_set_of_two_multiplier`).
+as given, and the proofs for 3439 and 8591 do not use it. For 9215 the file also proves, without
+it, that no (9215, 4607, 2303) difference set has 2 as a multiplier
+(`no_difference_set_of_two_multiplier`).
 
 The proofs use core Lean 4.35.0 and nothing else: no Mathlib, no `sorry`, no `native_decide`. The
 finite computations (orbit certificates, small searches, tables) are run by the kernel with
@@ -52,6 +58,7 @@ finite computations (orbit certificates, small searches, tables) are run by the 
 ```
 'CyclicHadamard.no_difference_set_of_two_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CyclicHadamard.no_cyclic_difference_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicHadamard.V3439.no_cyclic_difference_set' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CyclicHadamard.V4355.no_cyclic_difference_set' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CyclicHadamard.V8591.no_cyclic_difference_set' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CyclicHadamard.V8835.no_cyclic_difference_set' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -67,6 +74,10 @@ finite computations (orbit certificates, small searches, tables) are run by the 
 | `GroupRing.lean` | group rings of cyclic groups; a criterion for a component of a group ring over a finite field to be a field |
 | `Contract.lean`, `Fibre.lean`, `Orbits.lean`, `Polys.lean`, `Search.lean`, `Main.lean` | v = 9215 |
 | `Control.lean` | for 9215, orbit values that pass every equation used and fail only the mod-3 condition |
+| `V3439Mod.lean` | for 3439, the ring of integers of the quartic subfield of ℚ(ζ₁₈₁), as ℤ⁴ with the multiplication of the Gaussian periods, and its maps to ℤ/q |
+| `V3439Certs.lean`, `V3439Arith.lean` | for 3439, the reductions at the primes above 5 and 43, the generators π and ν, eight searches showing that no γ is a norm, and the contradiction in that ring |
+| `V3439Data.lean`, `V3439F5.lean`, `V3439F43.lean` | for 3439, the cosets of the subgroup of order 45 in ℤ[ℤ/181], the idempotents modulo 2, 5 and 43, and the lifts of the last two to 5⁴⁵ and 43⁴⁵ |
+| `V3439.lean` | v = 3439 |
 | `V4355Alg.lean` | a field with 11⁶ elements, used for 4355 |
 | `V4355.lean` | v = 4355 |
 | `V8591Data.lean`, `V8591.lean` | v = 8591: idempotents and the element π, the proof |
@@ -75,19 +86,20 @@ finite computations (orbit certificates, small searches, tables) are run by the 
 | `V9423.lean` | v = 9423 |
 
 To build, install [elan](https://github.com/leanprover/elan), then run `lake build` in `lean/`.
-`lean-toolchain` pins the Lean version. The largest files need about 3 GB of memory each.
+`lean-toolchain` pins the Lean version. The largest files need about 3 GB of memory each; the full build, which compiles files in
+parallel, peaked at about 10 GB.
 
 ## The checkers
 
 `check.py` needs only the Python 3 standard library and exits with status 0 if every check passes;
-it also verifies the digests in `SHA256SUMS`. `check3439.gp` needs PARI/GP. The outputs we
-obtained are in `check.out` and `check3439.out`. `data/ledger.csv` has one row per candidate with
+it also verifies the digests in `SHA256SUMS`. `check3439.gp` needs PARI/GP. Their outputs
+are in `check.out` and `check3439.out`. `data/ledger.csv` has one row per candidate with
 10,000 < v < 100,000.
 
 ## Not covered
 
-- 3439 is not formalised. The checkers reproduce the finite argument, given the correspondence
-  between character values and ideals and the class group certified by PARI/GP.
+- Five of the seven Lean proofs assume the Second Multiplier Theorem; it is stated in Lean, not
+  proved.
 - Beyond 10,000, only the Mann certificates are rechecked.
 - The discovery engine that found these results is not published.
 
